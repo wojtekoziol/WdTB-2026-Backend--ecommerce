@@ -3,6 +3,8 @@ package pl.wsb.ecommerce.order.entity;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "order_header")
@@ -27,6 +29,9 @@ public class OrderHeader {
 
     @Embedded
     private ShippingAddress shippingAddress;
+
+    @OneToMany(mappedBy = "orderHeader")
+    private List<OrderLine> orderLines = new ArrayList<>();
 
     public OrderHeader(Long id, LocalDate orderDate, LocalDate requestedDeliveryDate, OrderStatus status, ShippingAddress shippingAddress) {
         this.id = id;

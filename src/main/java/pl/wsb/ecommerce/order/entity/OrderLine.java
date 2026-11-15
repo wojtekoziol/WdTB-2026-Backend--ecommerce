@@ -12,11 +12,13 @@ public class OrderLine {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // TODO:
-    // order ID
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "order_header_id", nullable = false)
+    private OrderHeader orderHeader;
 
-    // TODO:
-    // item ID
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "product_id", nullable = false)
+    private Product product;
 
     @Column(name = "quantity", nullable = false)
     private int quantity;
@@ -30,8 +32,10 @@ public class OrderLine {
     @Column(name = "comment", length = 255)
     private String comment;
 
-    public OrderLine(Long id, int quantity, BigDecimal price, int discountPct, String comment) {
+    public OrderLine(Long id, OrderHeader orderHeader, Product product, int quantity, BigDecimal price, int discountPct, String comment) {
         this.id = id;
+        this.orderHeader = orderHeader;
+        this.product = product;
         this.quantity = quantity;
         this.price = price;
         this.discountPct = discountPct;
@@ -43,6 +47,14 @@ public class OrderLine {
 
     public Long getId() {
         return id;
+    }
+
+    public OrderHeader getOrderHeader() {
+        return orderHeader;
+    }
+
+    public Product getProduct() {
+        return product;
     }
 
     public int getQuantity() {

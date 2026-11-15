@@ -24,7 +24,15 @@ insert into order_header (order_date, requested_delivery_date, status, street, c
     ('2026-10-01', '2026-10-02', 'COMPLETED', 'Brązowa', 'Warszawa', '12-215');
 
 -- ===== LAB 02 · <tabela 3> =====
-insert into order_line (quantity, price, discount_pct, comment) values
-    (5, 50.00, 5, null),
-    (1, 1000.00, 0, null),
-    (20, 150.00, 20, 'Cool skateboard, nice discount');
+-- order_header_id i product_id wskazują wiersze z sekcji powyżej
+insert into order_line (order_header_id, product_id, quantity, price, discount_pct, comment) values
+    (1, 3, 5, 50.00, 5, null),
+    (1, 1, 1, 1000.00, 0, null),
+    (2, 2, 20, 150.00, 20, 'Cool skateboard, nice discount');
+
+-- ===== LAB 03 · invoice =====
+-- order_header_id: każda faktura wskazuje inne zamówienie
+insert into invoice (order_header_id, invoice_number, issue_date, total_amount) values
+    (1, 'FV/2026/10/001', '2026-10-01', 1237.50),
+    (2, 'FV/2026/10/002', '2026-10-25', 2400.00),
+    (3, 'FV/2026/10/003', '2026-10-01', 0.00);
