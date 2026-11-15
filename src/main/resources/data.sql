@@ -18,10 +18,11 @@ insert into product (name, description, product_size, standard_price) values
     ('Ball', 'Soccer ball', 'SMALL', 50.00);
 
 -- ===== LAB 02 · <tabela 2> =====
-insert into order_header (order_date, requested_delivery_date, status, street, city, postal_code) values
-    ('2026-10-01', '2026-10-07', 'PENDING', 'Sezamkowa', 'Wrocław', '60-415'),
-    ('2026-10-25', '2026-10-31', 'PENDING', 'Czekoladowa', 'Wrocław', '39-745'),
-    ('2026-10-01', '2026-10-02', 'COMPLETED', 'Brązowa', 'Warszawa', '12-215');
+-- user_account_id: numer konta z sekcji user_account (1 = Wojciech, 2 = Dorian, 3 = Mateusz)
+insert into order_header (user_account_id, order_date, requested_delivery_date, status, street, city, postal_code) values
+    (1, '2026-10-01', '2026-10-07', 'PENDING', 'Sezamkowa', 'Wrocław', '60-415'),
+    (2, '2026-10-25', '2026-10-31', 'PENDING', 'Czekoladowa', 'Wrocław', '39-745'),
+    (3, '2026-10-01', '2026-10-02', 'COMPLETED', 'Brązowa', 'Warszawa', '12-215');
 
 -- ===== LAB 02 · <tabela 3> =====
 -- order_header_id i product_id wskazują wiersze z sekcji powyżej
@@ -36,3 +37,12 @@ insert into invoice (order_header_id, invoice_number, issue_date, total_amount) 
     (1, 'FV/2026/10/001', '2026-10-01', 1237.50),
     (2, 'FV/2026/10/002', '2026-10-25', 2400.00),
     (3, 'FV/2026/10/003', '2026-10-01', 0.00);
+
+
+-- ===== LAB 03 · stock =====
+-- product_id: produkt z sekcji product (1 = Bike, 2 = Skateboard, 3 = Ball)
+insert into stock (product_id, location, quantity, updated_at) values
+    (1, 'A-01',   5, '2026-10-01 08:00:00'),
+    (2, 'A-02',  40, '2026-10-01 08:00:00'),
+    (3, 'B-03', 120, '2026-10-01 08:00:00'),
+    (3, 'B-04',  15, '2026-10-20 12:00:00');

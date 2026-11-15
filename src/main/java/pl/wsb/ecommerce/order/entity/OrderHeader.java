@@ -1,6 +1,7 @@
 package pl.wsb.ecommerce.order.entity;
 
 import jakarta.persistence.*;
+import pl.wsb.ecommerce.account.domain.UserAccount;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -14,8 +15,9 @@ public class OrderHeader {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // TODO:
-    // private clientId;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_account_id", nullable = false)
+    private UserAccount userAccount;
 
     @Column(name = "order_date", nullable = false)
     private LocalDate orderDate;
@@ -33,8 +35,9 @@ public class OrderHeader {
     @OneToMany(mappedBy = "orderHeader")
     private List<OrderLine> orderLines = new ArrayList<>();
 
-    public OrderHeader(Long id, LocalDate orderDate, LocalDate requestedDeliveryDate, OrderStatus status, ShippingAddress shippingAddress) {
+    public OrderHeader(Long id, UserAccount userAccount, LocalDate orderDate, LocalDate requestedDeliveryDate, OrderStatus status, ShippingAddress shippingAddress) {
         this.id = id;
+        this.userAccount = userAccount;
         this.orderDate = orderDate;
         this.requestedDeliveryDate = requestedDeliveryDate;
         this.status = status;
@@ -46,6 +49,10 @@ public class OrderHeader {
 
     public Long getId() {
         return id;
+    }
+
+    public UserAccount getUserAccount() {
+        return userAccount;
     }
 
     public LocalDate getOrderDate() {
