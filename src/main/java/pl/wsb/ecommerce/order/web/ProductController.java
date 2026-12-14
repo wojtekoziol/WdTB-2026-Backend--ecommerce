@@ -1,0 +1,33 @@
+package pl.wsb.ecommerce.order.web;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import pl.wsb.ecommerce.order.application.ProductService;
+import pl.wsb.ecommerce.order.dto.ProductResponseDTO;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/products")
+public class ProductController {
+
+    private final ProductService service;
+
+    public ProductController(ProductService service) {
+        this.service = service;
+    }
+
+    // GET /api/products
+    @GetMapping
+    public List<ProductResponseDTO> all() {
+        return service.all();
+    }
+
+    // GET /api/products/1
+    @GetMapping("/{id}")
+    public ProductResponseDTO byId(@PathVariable Long id) {
+        return service.byId(id);
+    }
+}
