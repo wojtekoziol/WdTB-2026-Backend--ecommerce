@@ -12,7 +12,7 @@ public class ApiErrors {
     @ExceptionHandler(ProductNotFoundException.class)
     public ProblemDetail productNotFound(ProductNotFoundException e) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
-        problem.setTitle("Nie znaleziono");
+        problem.setTitle("Not found");
         return problem;
     }
 }
