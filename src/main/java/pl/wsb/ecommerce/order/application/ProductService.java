@@ -26,6 +26,11 @@ public class ProductService {
         return ProductResponseDTO.from(find(id));
     }
 
+    // pytanie P2 z LAB 04
+    public List<ProductResponseDTO> search(int minQuantity) {
+        return products.findOrderedWithQuantityAtLeast(minQuantity).stream().map(ProductResponseDTO::from).toList();
+    }
+
     private Product find(Long id) {
         return products.findById(id).orElseThrow(() -> new ProductNotFoundException(id));
     }

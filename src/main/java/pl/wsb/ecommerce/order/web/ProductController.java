@@ -3,6 +3,7 @@ package pl.wsb.ecommerce.order.web;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import pl.wsb.ecommerce.order.application.ProductService;
 import pl.wsb.ecommerce.order.dto.ProductResponseDTO;
@@ -29,5 +30,11 @@ public class ProductController {
     @GetMapping("/{id}")
     public ProductResponseDTO byId(@PathVariable Long id) {
         return service.byId(id);
+    }
+
+    // GET /api/products/search?minQuantity=5
+    @GetMapping("/search")
+    public List<ProductResponseDTO> search(@RequestParam int minQuantity) {
+        return service.search(minQuantity);
     }
 }
