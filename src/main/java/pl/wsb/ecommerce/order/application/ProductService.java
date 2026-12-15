@@ -6,6 +6,8 @@ import pl.wsb.ecommerce.order.dto.NewProductRequestDTO;
 import pl.wsb.ecommerce.order.dto.ProductResponseDTO;
 import pl.wsb.ecommerce.order.entity.Product;
 import pl.wsb.ecommerce.order.repository.ProductRepository;
+import pl.wsb.ecommerce.order.dto.ProductSalesResponseDTO;
+import pl.wsb.ecommerce.order.repository.OrderLineRepository;
 
 import java.util.List;
 
@@ -14,9 +16,11 @@ import java.util.List;
 public class ProductService {
 
     private final ProductRepository products;
+    private final OrderLineRepository orderLines;
 
-    public ProductService(ProductRepository products) {
+    public ProductService(ProductRepository products, OrderLineRepository orderLines) {
         this.products = products;
+        this.orderLines = orderLines;
     }
 
     public List<ProductResponseDTO> all() {
@@ -37,6 +41,11 @@ public class ProductService {
         Product product = new Product(request.getDescription(), null, request.getName(), request.getProductSize(), request.getPrice());
         Product saved = products.save(product);
         return ProductResponseDTO.from(saved);
+    }
+
+    // investor question P3 (LAB 04)
+    public List<ProductSalesResponseDTO> sales() {
+        return orderLines.productSales().stream().map(ProductSalesResponseDTO::from).toList();
     }
 
     private Product find(Long id) {

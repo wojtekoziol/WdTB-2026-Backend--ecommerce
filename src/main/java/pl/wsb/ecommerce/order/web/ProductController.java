@@ -13,6 +13,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import pl.wsb.ecommerce.order.application.ProductService;
 import pl.wsb.ecommerce.order.dto.NewProductRequestDTO;
 import pl.wsb.ecommerce.order.dto.ProductResponseDTO;
+import pl.wsb.ecommerce.order.dto.ProductSalesResponseDTO;
 
 import java.net.URI;
 import java.util.List;
@@ -51,5 +52,10 @@ public class ProductController {
         ProductResponseDTO saved = service.add(request);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(saved.getId()).toUri();
         return ResponseEntity.created(location).body(saved);
+    }
+    // GET /api/products/sales
+    @GetMapping("/sales")
+    public List<ProductSalesResponseDTO> sales() {
+        return service.sales();
     }
 }
