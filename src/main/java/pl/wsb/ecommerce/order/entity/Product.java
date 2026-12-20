@@ -55,4 +55,11 @@ public class Product {
     public BigDecimal getStandard_price() {
         return standard_price;
     }
+
+    public void update(String name, String description, ProductSize productSize, BigDecimal standard_price) {
+        this.name = name;
+        this.description = description;
+        this.productSize = productSize;
+        this.standard_price = standard_price;
+    }
 }

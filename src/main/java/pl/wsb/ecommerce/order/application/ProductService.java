@@ -48,6 +48,13 @@ public class ProductService {
         return orderLines.productSales().stream().map(ProductSalesResponseDTO::from).toList();
     }
 
+    @Transactional
+    public ProductResponseDTO update(Long id, NewProductRequestDTO request) {
+        Product product = find(id);
+        product.update(request.getName(), request.getDescription(), request.getProductSize(), request.getPrice());
+        return ProductResponseDTO.from(product);
+    }
+
     private Product find(Long id) {
         return products.findById(id).orElseThrow(() -> new ProductNotFoundException(id));
     }
