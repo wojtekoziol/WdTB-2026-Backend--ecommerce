@@ -14,6 +14,7 @@ import pl.wsb.ecommerce.order.application.ProductService;
 import pl.wsb.ecommerce.order.dto.NewProductRequestDTO;
 import pl.wsb.ecommerce.order.dto.ProductResponseDTO;
 import pl.wsb.ecommerce.order.dto.ProductSalesResponseDTO;
+import org.springframework.web.bind.annotation.PutMapping;
 
 import java.net.URI;
 import java.util.List;
@@ -58,4 +59,11 @@ public class ProductController {
     public List<ProductSalesResponseDTO> sales() {
         return service.sales();
     }
+
+    // PUT /api/products/1
+    @PutMapping("/{id}")
+    public ProductResponseDTO update(@PathVariable Long id, @Valid @RequestBody NewProductRequestDTO request) {
+        return service.update(id, request);
+    }
+
 }
